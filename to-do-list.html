@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced To-Do App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #ff6a88, #00c9a7);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background Gradient */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .circle1 {
+            width: 200px;
+            height: 200px;
+            background: #ffffff;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle2 {
+            width: 150px;
+            height: 150px;
+            background: #ffeb3b;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .circle3 {
+            width: 100px;
+            height: 100px;
+            background: #00e5ff;
+            top: 70%;
+            left: 15%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+        }
+
+        .input-section {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .add-btn {
+            background: #00c9a7;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin-left: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #02a389;
+            transform: scale(1.05);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        li {
+            background: white;
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        li.completed .task-text {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .task-buttons button {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: 0.2s;
+        }
+
+        .task-buttons button:hover {
+            transform: scale(1.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .edit-input {
+            width: 60%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .counter {
+            text-align: center;
+            margin-top: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Rotating Gradient Ring */
+.rotating-ring {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: conic-gradient(#ff6a88, #00e5ff, #ffeb3b, #00c9a7, #ff6a88);
+    animation: rotateRing 15s linear infinite;
+    z-index: 0;
+    filter: blur(100px);
+}
+
+@keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Floating Icons */
+.floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-icons i {
+    position: absolute;
+    font-size: 30px;
+    color: rgba(255,255,255,0.3);
+    animation: floatIcons 8s infinite ease-in-out;
+}
+
+.floating-icons i:nth-child(1) { top: 15%; left: 10%; }
+.floating-icons i:nth-child(2) { top: 70%; left: 80%; animation-delay: 2s; }
+.floating-icons i:nth-child(3) { top: 40%; left: 5%; animation-delay: 4s; }
+.floating-icons i:nth-child(4) { top: 20%; left: 85%; animation-delay: 6s; }
+
+@keyframes floatIcons {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mouse Glow Effect */
+.mouse-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 60%);
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+/* Bottom Wave */
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(to top, rgba(255,255,255,0.2), transparent);
+    animation: waveMove 4s infinite alternate ease-in-out;
+}
+
+@keyframes waveMove {
+    from { transform: translateY(10px); }
+    to { transform: translateY(-10px); }
+}
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background Elements -->
+
+<div class="rotating-ring"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
+
+<div class="floating-icons">
+    <i class="fa-solid fa-code"></i>
+    <i class="fa-solid fa-laptop-code"></i>
+    <i class="fa-solid fa-rocket"></i>
+    <i class="fa-solid fa-brain"></i>
+</div>
+
+<div class="wave"></div>
+
+<!-- Decorative Background Shapes -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+    <h2><i class="fa-solid fa-list-check"></i> My Tasks</h2>
+
+    <div class="input-section">
+        <input type="text" id="taskInput" placeholder="Enter your task...">
+        <button class="add-btn" onclick="addTask()">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="counter">
+        Tasks: <span id="taskCount">0</span>
+    </div>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function saveToLocal() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function updateCounter() {
+    let completed = tasks.filter(task => task.completed).length;
+    let total = tasks.length;
+    document.getElementById("taskCount").innerText =
+        completed + " / " + total;
+}
+
+/* Mouse Glow Movement */
+document.addEventListener("mousemove", function(e){
+    let glow = document.getElementById("mouseGlow");
+    glow.style.left = e.pageX + "px";
+    glow.style.top = e.pageY + "px";
+});
+
+
+function renderTasks() {
+    let taskList = document.getElementById("taskList");
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        let li = document.createElement("li");
+        if (task.completed) li.classList.add("completed");
+
+        li.innerHTML = `
+            <span class="task-text">${task.text}</span>
+            <input type="text" class="edit-input hidden" value="${task.text}">
+            <div class="task-buttons">
+                <button onclick="toggleComplete(${index})"><i class="fa-solid fa-check"></i></button>
+                <button onclick="startEdit(${index})"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteTask(${index})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+
+        taskList.appendChild(li);
+    });
+
+    updateCounter();
+}
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let value = input.value.trim();
+    if (value === "") return;
+
+    tasks.push({ text: value, completed: false });
+    saveToLocal();
+    renderTasks();
+    input.value = "";
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    saveToLocal();
+    renderTasks();
+}
+
+function toggleComplete(index) {
+    tasks[index].completed = !tasks[index].completed;
+    saveToLocal();
+    renderTasks();
+}
+
+function startEdit(index) {
+    let li = document.getElementById("taskList").children[index];
+    let textSpan = li.querySelector(".task-text");
+    let editInput = li.querySelector(".edit-input");
+
+    textSpan.classList.add("hidden");
+    editInput.classList.remove("hidden");
+    editInput.focus();
+    editInput.select();
+
+    editInput.addEventListener("keypress", function(e){
+        if(e.key === "Enter") finishEdit(index);
+    });
+
+    editInput.addEventListener("blur", function(){
+        finishEdit(index);
+    });
+}
+
+function finishEdit(index) {
+    let li = document.getElementById("taskList").children[index];
+    let editInput = li.querySelector(".edit-input");
+
+    let newValue = editInput.value.trim();
+    if (newValue === "") return;
+
+    tasks[index].text = newValue;
+    saveToLocal();
+    renderTasks();
+}
+
+document.getElementById("taskInput")
+.addEventListener("keypress", function(e){
+    if(e.key === "Enter") addTask();
+});
+
+renderTasks();
+</script>
+
+</body>
+</html>
